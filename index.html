@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f8f8f5" />
+    <meta name="description" content="Remove image backgrounds automatically in seconds. Upload an image and download a clean, transparent result." />
+    <title>Background Remover — Keep what matters</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Background Remover home">
+          <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><rect x="3" y="3" width="26" height="26" rx="9" fill="currentColor"/><path d="M10 19.5 14.2 15l3.2 3.2 3.5-4.1 3.1 5.4H10Z" fill="#fff"/><circle cx="20.5" cy="10.5" r="2" fill="#fff"/></svg></span>
+          <span>background<span class="brand-light">remover</span></span>
+        </a>
+        <div class="topbar-right"><span class="privacy-note"><span class="privacy-dot"></span> Your images stay yours</span><a class="top-link" href="#how-it-works">How it works <span aria-hidden="true">↗</span></a></div>
+      </header>
+
+      <main>
+        <section class="hero" aria-labelledby="hero-title">
+          <div class="hero-copy">
+            <div class="eyebrow"><span class="eyebrow-line"></span> A little less background</div>
+            <h1 id="hero-title">Remove backgrounds.<br /><span>Keep what matters.</span></h1>
+            <p class="hero-description">Remove image backgrounds automatically in seconds. Upload your image and download a clean, transparent result.</p>
+            <div class="hero-proof"><span class="proof-icon">✳</span> Clean cutouts, right in your browser</div>
+          </div>
+          <div class="upload-card" id="drop-zone" tabindex="0" role="button" aria-label="Choose an image or drop it here">
+            <input id="file-input" type="file" accept="image/png,image/jpeg,image/webp,image/avif" hidden />
+            <div class="upload-art" aria-hidden="true">
+              <div class="art-spark spark-one">✳</div><div class="art-spark spark-two">✦</div>
+              <div class="art-card art-card-back"><span class="mini-landscape"><i></i><b></b></span></div>
+              <div class="art-card art-card-front"><div class="portrait-head"></div><div class="portrait-body"></div></div>
+              <div class="art-cutout"><span>cutout</span></div>
+            </div>
+            <h2>Drop your image here</h2>
+            <p class="upload-sub">or <button class="text-button" id="browse-button" type="button">browse files</button> to get started</p>
+            <button class="primary-button upload-button" id="upload-button" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0L7 9m5-5 5 5M5 15v4a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-4"/></svg> Choose an image</button>
+            <div class="upload-meta"><span>PNG, JPG, WEBP</span><span class="meta-separator">·</span><span>Up to 20 MB</span><span class="meta-separator">·</span><span>Paste from clipboard</span></div>
+            <div class="drop-hint">Drop your image to begin</div>
+          </div>
+        </section>
+
+        <section class="editor-section" id="editor-section" hidden aria-label="Image editor">
+          <div class="editor-heading">
+            <div><div class="eyebrow"><span class="eyebrow-line"></span> Your result</div><h2>Looking good.</h2><p>Fine-tune your preview, then save your transparent image.</p></div>
+            <button class="secondary-button change-button" id="change-image" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5m-4.2-3A8 8 0 0 1 18 6l2 2M4 16l2 2a8 8 0 0 0 13.2-3"/></svg> Change image</button>
+          </div>
+          <div class="editor-layout">
+            <div class="preview-wrap">
+              <div class="preview-topline"><div class="file-info"><span class="file-icon"><svg viewBox="0 0 24 24"><path d="M13 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10z"/><path d="M13 3v7h7"/></svg></span><span id="file-name">image.png</span><span class="file-size" id="file-size"></span></div><div class="status-pill" id="status-pill"><span class="status-dot"></span><span id="status-text">Preparing preview</span></div></div>
+              <div class="preview-stage checkerboard" id="preview-stage">
+                <div class="processing-overlay" id="processing-overlay"><span class="loader"></span><strong id="progress-title">Removing background…</strong><span id="progress-detail">Getting your image ready</span><div class="progress-track"><span id="progress-bar"></span></div></div>
+                <div class="result-image image-position" id="result-image"><img id="result-img" alt="Image with background removed" /></div>
+                <div class="original-image image-position" id="original-image"><img id="original-img" alt="Original image" /></div>
+                <span class="compare-label label-before">Original</span><span class="compare-label label-after">Transparent</span>
+              </div>
+              <div class="comparison-control"><span>Original</span><input id="compare-range" type="range" min="0" max="100" value="0" aria-label="Compare original and transparent result" disabled /><span>Transparent</span></div>
+              <div class="preview-footer"><div class="background-options"><span class="control-label">Preview</span><button class="swatch active checker-swatch" type="button" data-background="checker" aria-label="Checkerboard preview" aria-pressed="true"></button><button class="swatch" type="button" data-background="#ffffff" style="--swatch:#fff" aria-label="White preview" aria-pressed="false"></button><button class="swatch" type="button" data-background="#d9e8ff" style="--swatch:#d9e8ff" aria-label="Blue preview" aria-pressed="false"></button><button class="swatch" type="button" data-background="#d9f3e5" style="--swatch:#d9f3e5" aria-label="Mint preview" aria-pressed="false"></button><label class="swatch custom-swatch" aria-label="Choose preview color"><input id="custom-color" type="color" value="#f3e4d7" title="Choose a preview color" /></label></div><div class="zoom-controls"><button class="icon-button" id="zoom-out" type="button" aria-label="Zoom out">−</button><input id="zoom-range" type="range" min="70" max="150" value="100" aria-label="Zoom image" /><span id="zoom-value">100%</span><button class="icon-button" id="zoom-in" type="button" aria-label="Zoom in">+</button></div></div>
+              <div class="position-controls"><span class="control-label">Position</span><button class="icon-button move-button" data-move="up" type="button" aria-label="Move image up">↑</button><button class="icon-button move-button" data-move="left" type="button" aria-label="Move image left">←</button><button class="icon-button move-button" data-move="down" type="button" aria-label="Move image down">↓</button><button class="icon-button move-button" data-move="right" type="button" aria-label="Move image right">→</button><button class="reset-button" id="reset-view" type="button">Reset</button></div>
+            </div>
+            <aside class="result-sidebar">
+              <div class="result-card"><div class="result-card-icon"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 17v3h14v-3"/></svg></div><h3>Your image is ready</h3><p>Download a crisp PNG with a transparent background.</p><button class="primary-button download-button" id="download-button" type="button" disabled><svg viewBox="0 0 24 24"><path d="M12 4v12m0 0 4-4m-4 4-4-4M5 17v3h14v-3"/></svg> Download PNG</button><div class="download-note"><span>✦</span> Full resolution · Transparent PNG</div></div>
+              <div class="tip-card"><span class="tip-icon">✳</span><div><strong>Made for the details</strong><p>Preview against different colors to check the edges of your cutout.</p></div></div>
+              <div class="error-message" id="error-message" role="alert" hidden></div>
+            </aside>
+          </div>
+        </section>
+
+        <section class="how-section" id="how-it-works"><div class="section-heading"><div class="eyebrow"><span class="eyebrow-line"></span> Simple by design</div><h2>From photo to <span>focus.</span></h2></div><div class="steps-grid"><article class="step-card"><span class="step-number">01</span><div class="step-icon upload-step">↑</div><h3>Choose your image</h3><p>Drop a file, browse your device, or paste straight from your clipboard.</p></article><article class="step-card"><span class="step-number">02</span><div class="step-icon sparkle-step">✳</div><h3>Let the background go</h3><p>Your image is processed automatically. No fiddly selections or extra steps.</p></article><article class="step-card"><span class="step-number">03</span><div class="step-icon download-step">↓</div><h3>Keep what matters</h3><p>Check your cutout, adjust the view, and save a transparent PNG.</p></article></div></section>
+        <section class="privacy-banner"><div class="privacy-lock"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg></div><div><strong>Your photos stay yours.</strong><p>Images are processed on your device and aren't uploaded to a server.</p></div><span class="privacy-check">✓</span></section>
+      </main>
+      <footer class="footer"><a class="brand footer-brand" href="#"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><rect x="3" y="3" width="26" height="26" rx="9" fill="currentColor"/><path d="M10 19.5 14.2 15l3.2 3.2 3.5-4.1 3.1 5.4H10Z" fill="#fff"/><circle cx="20.5" cy="10.5" r="2" fill="#fff"/></svg></span><span>background<span class="brand-light">remover</span></span></a><span>Make room for what matters. <span class="footer-spark">✳</span></span><span>© 2025 Background Remover</span></footer>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
